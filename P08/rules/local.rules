@@ -1,0 +1,7 @@
+alert icmp 192.168.56.103 any -> 192.168.56.101 any (msg:"P08 LAB ALERT - ICMP traffic detected from Kali to Metasploitable"; itype:8; sid:1000001; rev:1;)
+
+alert tcp 192.168.56.103 any -> 192.168.56.101 any (msg:"P08 LAB ALERT - TCP connection attempt detected"; flags:S; flow:stateless; sid:1000002; rev:1;)
+
+alert tcp any any -> $HOME_NET any (msg:"P08 LAB ALERT - TCP SYN attempt from unknown source"; flags:S; flow:stateless; sid:1000003; rev:1;)
+
+alert tcp any any -> $HOME_NET any (msg:"P08 LAB ALERT - High-volume TCP SYN activity from one source"; flags:S; flow:stateless; detection_filter: track by_src, count 20, seconds 10; sid:1000004; rev:1;)
